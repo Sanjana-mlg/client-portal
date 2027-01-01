@@ -35,7 +35,7 @@ export function RoleGuard({
 
       if (!active) return;
 
-      if (error || !data || !data.is_active) {
+      if (error || !data) {
         await supabase.auth.signOut();
         router.replace('/login');
         return;

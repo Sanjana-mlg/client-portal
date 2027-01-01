@@ -28,7 +28,7 @@ export function Sidebar({
   }
 
   return (
-    <aside className="flex h-screen w-64 shrink-0 flex-col bg-[#0F2C43] text-slate-100">
+    <aside className="sticky top-0 flex h-screen w-64 shrink-0 flex-col bg-[#0F2C43] text-slate-100">
       <div className="border-b border-white/10 px-5 py-5">
         <p className="text-lg font-bold tracking-tight">WRNXT PORTAL</p>
         <p className="text-xs text-sky-200">{brandSubtitle}</p>

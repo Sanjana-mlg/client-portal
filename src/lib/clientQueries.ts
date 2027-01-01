@@ -15,7 +15,7 @@ export async function signInClient(email: string, password: string): Promise<Pro
     .single();
   if (pErr) throw pErr;
 
-  if (!profile.is_active || profile.role !== 'CLIENT' || !profile.client_id) {
+  if (profile.role !== 'CLIENT' || !profile.client_id) {
     await supabase.auth.signOut();
     throw new Error('This account does not have active Client Portal access.');
   }
