@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { usePathname } from 'next/navigation';
 import { RoleGuard } from '@/components/layout/RoleGuard';
 import { Sidebar, NavItem } from '@/components/layout/Sidebar';
 import { Topbar } from '@/components/layout/Topbar';
@@ -21,6 +22,12 @@ const CLIENT_NAV: NavItem[] = [
 ];
 
 export default function ClientLayout({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+
+  if (pathname === '/client/login') {
+    return <>{children}</>;
+  }
+
   return (
     <RoleGuard allowedRoles={CLIENT_ROLES}>
       <div className="flex min-h-screen bg-slate-50">

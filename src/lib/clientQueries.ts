@@ -187,6 +187,25 @@ export async function getReports(type?: 'WEEKLY' | 'MONTHLY') {
   return data ?? [];
 }
 
+export async function getReportById(id: string) {
+  const { data, error } = await supabase
+    .from('reports')
+    .select('*, projects(id, name, service_category)')
+    .eq('id', id)
+    .single();
+  if (error) throw error;
+  return data;
+}
+
+export async function getClientProjects() {
+  const { data, error } = await supabase
+    .from('projects')
+    .select('id, name, service_category, status')
+    .order('name', { ascending: true });
+  if (error) throw error;
+  return data ?? [];
+}
+
 /** Documents Library & Secure File Download */
 export async function getDocuments(category?: string) {
   let query = supabase
