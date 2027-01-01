@@ -30,9 +30,9 @@ export default function LoginPage() {
         .eq('id', data.user.id)
         .single();
 
-      if (pErr || !profile || !profile.is_active) {
+      if (pErr || !profile) {
         await supabase.auth.signOut();
-        throw new Error('Your account is not active yet. Ask your Admin to activate your role.');
+        throw new Error('Profile not found for this account. Contact your Admin.');
       }
 
       if (profile.role === 'CLIENT') {

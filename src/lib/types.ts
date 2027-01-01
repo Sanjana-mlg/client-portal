@@ -1,6 +1,6 @@
 // Copy into BOTH Next.js apps: src/lib/types.ts
 
-export type Role = 'ADMIN' | 'CLIENT';
+export type Role = 'ADMIN' | 'EMPLOYEE' | 'CLIENT';
 
 export type ServiceCategory =
   | 'SEO'

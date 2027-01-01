@@ -35,14 +35,9 @@ CREATE TABLE IF NOT EXISTS public.profiles (
   role        text NOT NULL DEFAULT 'CLIENT' CHECK (role IN ('ADMIN', 'EMPLOYEE', 'CLIENT')),
   job_title   text,
   client_id   uuid REFERENCES public.clients(id) ON DELETE CASCADE,
-  is_active   boolean NOT NULL DEFAULT false,
+  is_active   boolean NOT NULL DEFAULT true,
   created_at  timestamptz NOT NULL DEFAULT now(),
-  updated_at  timestamptz NOT NULL DEFAULT now(),
-  CONSTRAINT client_requires_client_id CHECK (
-    (role = 'CLIENT' AND is_active = false) OR
-    (role = 'CLIENT' AND client_id IS NOT NULL) OR
-    (role IN ('ADMIN', 'EMPLOYEE'))
-  )
+  updated_at  timestamptz NOT NULL DEFAULT now()
 );
 
 -- Projects (Multiple per Client, All 5 Services Supported)
@@ -324,8 +319,8 @@ CREATE TRIGGER trg_reports_updated BEFORE UPDATE ON public.reports FOR EACH ROW 
 DROP TRIGGER IF EXISTS trg_approvals_updated ON public.approval_requests;
 CREATE TRIGGER trg_approvals_updated BEFORE UPDATE ON public.approval_requests FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
 
--- Auto-create an INACTIVE CLIENT profile when a user is added in Supabase Auth.
--- An Admin then activates the profile & assigns role / client_id (see 03_assign_user_roles.sql).
+-- Auto-create an ACTIVE CLIENT profile when a user is added in Supabase Auth.
+-- An Admin can update role / client_id as needed (see 03_assign_user_roles.sql).
 -- Never trusts user-supplied metadata for ADMIN/EMPLOYEE privileges!
 CREATE OR REPLACE FUNCTION public.handle_new_auth_user()
 RETURNS trigger
@@ -340,7 +335,7 @@ BEGIN
     NEW.email,
     coalesce(NEW.raw_user_meta_data->>'name', split_part(NEW.email, '@', 1)),
     'CLIENT',
-    false
+    true
   )
   ON CONFLICT (id) DO NOTHING;
   RETURN NEW;

@@ -15,7 +15,7 @@ SET role = 'ADMIN',
     job_title = 'Agency Director',
     client_id = NULL,
     is_active = true
-WHERE email = 'admin@wrnxt.com';
+WHERE email = 'admin@gmail.com';
 
 -- 2. Add an EMPLOYEE (can publish updates directly to clients!)
 UPDATE public.profiles

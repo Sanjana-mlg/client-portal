@@ -15,7 +15,7 @@ export async function signInClient(email: string, password: string): Promise<Pro
     .single();
   if (pErr) throw pErr;
 
-  if (!profile.is_active || profile.role !== 'CLIENT' || !profile.client_id) {
+  if (profile.role !== 'CLIENT' || !profile.client_id) {
     await supabase.auth.signOut();
     throw new Error('This account does not have active Client Portal access.');
   }
@@ -183,6 +183,25 @@ export async function getReports(type?: 'WEEKLY' | 'MONTHLY') {
     .order('period_end', { ascending: false });
   if (type) query = query.eq('type', type);
   const { data, error } = await query;
+  if (error) throw error;
+  return data ?? [];
+}
+
+export async function getReportById(id: string) {
+  const { data, error } = await supabase
+    .from('reports')
+    .select('*, projects(id, name, service_category)')
+    .eq('id', id)
+    .single();
+  if (error) throw error;
+  return data;
+}
+
+export async function getClientProjects() {
+  const { data, error } = await supabase
+    .from('projects')
+    .select('id, name, service_category, status')
+    .order('name', { ascending: true });
   if (error) throw error;
   return data ?? [];
 }
